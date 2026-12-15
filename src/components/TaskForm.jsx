@@ -1,13 +1,15 @@
 import { useState, useRef } from "react";
+import { useTasks } from "../context/TaskContext";
 
-export default function TaskForm({ onAdd }) {
+export default function TaskForm() {
+  const { addTask } = useTasks();
   const [text, setText] = useState("");
   const inputRef = useRef(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!text.trim()) return;
-    onAdd(text.trim());
+    addTask(text.trim());
     setText("");
     inputRef.current.focus();
   };
